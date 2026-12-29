@@ -1,0 +1,7 @@
+Droid Sans Regular and Bold
+Digitized data copyright © 2007, Google Corporation.
+Designed by Ascender Corporation. Droid is a trademark of Google.
+Unmodified fonts from the Android Studio JBR distribution under Apache License 2.0.
+See Apache-2.0.txt.
+
+The oak, stone, bamboo and tabletop maps are from the original Marble Maze 3D procedural asset set in this workspace. The reflection panorama, icon, UI masks and store banner were generated for this project. No game artwork from reference websites is included.
