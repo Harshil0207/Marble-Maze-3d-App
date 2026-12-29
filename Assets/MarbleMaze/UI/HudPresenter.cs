@@ -87,7 +87,7 @@ public sealed class HudPresenter:MonoBehaviour {
    for(int i=0;i<items.Length;i++)Btn(items[i].title,items[i].action,wide?.265f+i%2*.47f:.5f,.46f+((rows-1)*.5f-i/cols)*step,wide?.44f:.84f,step*.86f,i==0);
  }
  void Confirm(string s,Action yes,Action no)=>Menu(s,()=>Confirm(s,yes,no),no,("Confirm",yes),("Cancel",no));
- void Modes()=>Menu("Game modes",Modes,Home,("Classic",()=>flow.Play(P.unlocked,Mode.Classic)),("Zen",()=>flow.Play(P.unlocked,Mode.Zen)),("Time Attack",()=>flow.Play(P.unlocked,Mode.TimeAttack)),("Daily",Daily),("Endless",()=>flow.Play(1,Mode.Endless)),("Local • Player 1",()=>flow.Play(P.unlocked,Mode.Local)),("Back",Home));
+ void Modes()=>Menu("Game modes",Modes,Home,("Classic Hard",()=>flow.Play(P.unlocked,Mode.Classic)),("Expert - 3 stars",()=>flow.Play(P.unlocked,Mode.Expert)),("Hardcore - no falls",()=>flow.Play(P.unlocked,Mode.Hardcore)),("Perfect - 3 stars, no falls",()=>flow.Play(P.unlocked,Mode.Perfect)),("Zen",()=>flow.Play(P.unlocked,Mode.Zen)),("Time Attack",()=>flow.Play(P.unlocked,Mode.TimeAttack)),("Daily",Daily),("Endless",()=>flow.Play(1,Mode.Endless)),("Local • Player 1",()=>flow.Play(P.unlocked,Mode.Local)),("Back",Home));
  void Daily()=>Menu("Daily • "+P.streak+" day streak",Daily,Home,("Play today's puzzle",()=>flow.Play(RunSession.Daily(DateTime.UtcNow),Mode.Daily)),("New puzzle at 00:00 UTC",null),("Back",Home));
  void Worlds(){world=(P.unlocked-1)/50;World();}
  void World(){
@@ -135,12 +135,12 @@ public sealed class HudPresenter:MonoBehaviour {
    var labels=new[]{"Hint","Camera","Controls","Center"};
    Action[] actions={B.Hint,flow.CameraMode,()=>{flow.Pause();Controls(Pause);},flow.input.Center};
    int n=P.control==2?4:3;
-   for(int i=0;i<n;i++)Btn(labels[i],actions[i],wide?.929f:(i+.5f)/n,wide?.718f-i*.171f:.06f,wide?.12f:.92f/n,h);
+   for(int i=R.mode==Mode.Hardcore?1:0;i<n;i++)Btn(labels[i],actions[i],wide?.929f:(i+.5f)/n,wide?.718f-i*.171f:.06f,wide?.12f:.92f/n,h);
    stick=Panel(0,0,.1f,.1f,new Color(1,1,1,.13f),false).rectTransform;
    knob=Panel(0,0,.04f,.04f,new Color(1,.81f,.4f,.72f),false).rectTransform;
  }
  public void Results(){
-   string title=R.expired?"Time’s up":R.level==500&&R.mode==Mode.Classic?"Campaign mastered!":"Level complete";
+   string title=R.expired&&R.mode!=Mode.TimeAttack?"Objective missed":R.expired?"Time’s up":R.level==500&&R.mode==Mode.Classic?"Campaign mastered!":"Level complete";
    if(R.mode==Mode.Local){int rank=flow.first==null?0:R.Compare(flow.first);title=flow.first==null?"Player 1 finished":rank==0?"Tie":rank>0?"Player 2 wins":"Player 1 wins";}
    var rec=P.Get(R.level);string next=R.mode==Mode.Local&&flow.first==null?"Player 2":R.mode==Mode.Daily||R.mode==Mode.Local||R.level==500?"Home":"Next level";
    Menu(title,Results,flow.Home,(R.expired?"Retry":next,R.expired?flow.Restart:flow.Next),
@@ -218,10 +218,10 @@ public sealed class HudPresenter:MonoBehaviour {
    }
    if(B.sample&&B.sample.activeSelf&&!P.reduced)B.sample.transform.Rotate(0,32*Time.unscaledDeltaTime,0);
    if(!status)return;
-   int seconds=(int)(R.mode==Mode.TimeAttack?Mathf.Max(0,B.l.par-R.Total):R.Total);
+   int seconds=(int)(R.mode==Mode.TimeAttack||R.mode==Mode.Perfect?Mathf.Max(0,B.l.par-R.Total):R.Total);
    int code=seconds*10+R.mask;
    if(last!=code){
-     status.text="Level "+R.level.ToString("000")+"\n"+R.Stars+" / 3 stars";
+     status.text=(R.level==500?"Final":R.level<=25?"Hard":R.level<=50?"Very Hard":new[]{"","Expert","Extreme","Insane","Nightmare","Master","Grandmaster","Legendary","Impossible+","Ultimate"}[B.l.w])+" "+R.level.ToString("000")+"\n"+R.Stars+" / 3 stars";
      timer.text=R.mode==Mode.Zen?"":Clock(seconds);last=code;
    }
    tutorial.text=flow.input.missing&&P.control==2?"No motion signal • Drag instead":P.tutorial&&R.elapsed<2.4f?B.message:"";

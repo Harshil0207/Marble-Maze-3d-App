@@ -17,7 +17,7 @@ for(let i=0;i<500;i++){
  const m=JSON.parse(data),hash=createHash('sha256').update(data).digest('hex')
  assert.equal(hash,item.hash);assert.equal(report[i+1].split(',')[2],hash)
  assert.equal(m.world,worlds[Math.floor(i/50)])
- assert.equal(m.id,id);assert.equal(m.version,2)
+ assert.equal(m.id,id);assert.equal(m.version,3)
  assert.equal(m.walk[0],m.start);assert.equal(m.walk.at(-1),m.goal)
  assert.equal(new Set(m.stars).size,3)
  assert(m.stars.every(n=>m.walk.includes(n)))
@@ -34,7 +34,7 @@ for(let i=0;i<500;i++){
  let reached=new Set(), flags=[m.key,...m.switches].filter(n=>n>=0)
  for(let j=0;j<m.walk.length;j++){
     let b=m.walk[j]
-    if(b===m.gate)assert(flags.every(n=>reached.has(n)))
+    if(b===m.goal)assert(flags.every(n=>reached.has(n)))
     reached.add(b)
     if(j===0)continue
     let a=m.walk[j-1],e=m.edges.find(e=>e.a===a&&e.b===b||e.b===a&&e.a===b)

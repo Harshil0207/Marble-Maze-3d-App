@@ -43,7 +43,7 @@ namespace MM {
  public List<Vector3> Hint(Vector3 p,int destination,bool locked,int wait){
    p.y=0;
    var avoid=new HashSet<int>(holes.Concat(portals));
-   if(locked)avoid.Add(gate);
+   if(locked)avoid.Add(goal);
    if(destination!=goal)avoid.Add(goal);
    int source=nodes.Select((v,i)=>i).Where(i=>!avoid.Contains(i)).OrderBy(i=>(nodes[i]-p).sqrMagnitude).Where(i=>Clear(p,nodes[i])).DefaultIfEmpty(-1).First();
    var line=new List<Vector3>();

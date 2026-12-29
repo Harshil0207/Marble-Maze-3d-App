@@ -58,23 +58,11 @@ export class Graph {
 
 export function carve(layout: Layout, level: number, random: () => number, intro = 0) {
   const { nodes, edges, start, extra } = layout;
-  if(level===500) {
-    // Parallel courtyards with a serpentine climb on the left and three chicanes on the right.
-    for(const e of edges){
-      const a=e.a>35?e.a-36:e.a, col=Math.floor(a/7), row=a%7;
-      e.open=e.b===35 || e.b-e.a===1 || (row===(e.a>35?[5,1,6,2]:[0,6,1,5])[col]);
-    }
-    return 'Twin courtyards';
-  }
   if (intro) {
     const gaps =
       intro === 2 ? [2, 6, 10, 12, 17, 22, 27, 29, 36, 38] : [1, 5, 9, 13, 18, 21, 26, 30, 35, 39];
     const bars = intro === 2 ? [1, 5, 11, 16, 20, 25, 28, 33, 37] : [3, 7, 11, 16, 23, 28, 34, 37, 40];
-    const cuts=[
-      [[],[]],[[],[]],[[],[]],[[2,10,32],[19]],[[4,16,27],[]],[[6,17,28],[]],
-      [[7,23,33],[14]],[[8,12,29],[20]],[[3,20,36],[]],[[6,10,37],[]],[[4,17,33],[]]
-    ][intro];
-    for (const e of edges) e.open = e.radial ? [...gaps,...cuts[0]].includes(e.a) : ![...bars,...cuts[1]].includes(e.a);
+    for (const e of edges) e.open = e.radial ? gaps.includes(e.a) : !bars.includes(e.a);
     return 'Hand cut';
   }
   const adj = nodes.map((_, i) => edges.filter((e) => e.a === i || e.b === i));
@@ -88,6 +76,29 @@ export function carve(layout: Layout, level: number, random: () => number, intro
     return next;
   };
   const available = (e: Edge) => seen.has(e.a) !== seen.has(e.b);
+  if (level % 10 === 3 && layout.outline.length === 4 && !extra) {
+    function divide(ids: number[]) {
+      if (ids.length <= 1) return;
+      let axis: 'x' | 'z' = random() < 0.5 ? 'x' : 'z';
+      let coords = [...new Set(ids.map((i) => nodes[i][axis]))].sort((a, b) => a - b);
+      if (coords.length === 1) {
+        axis = axis === 'x' ? 'z' : 'x';
+        coords = [...new Set(ids.map((i) => nodes[i][axis]))].sort((a, b) => a - b);
+      }
+      const cut = coords[Math.floor(random() * (coords.length - 1))],
+        a = ids.filter((i) => nodes[i][axis] <= cut),
+        b = ids.filter((i) => nodes[i][axis] > cut);
+      const crossing = edges.filter(
+        (e) => (a.includes(e.a) && b.includes(e.b)) || (a.includes(e.b) && b.includes(e.a)),
+      );
+      crossing[Math.floor(random() * crossing.length)].open = true;
+      divide(a);
+      divide(b);
+    }
+    divide(nodes.map((_, i) => i));
+    for (const e of edges) if (random() < 0.02) e.open = true;
+    return 'Recursive division';
+  }
   const method = level % 4;
   if (method === 0) {
     function backtrack(i: number) {
@@ -114,8 +125,7 @@ export function carve(layout: Layout, level: number, random: () => number, intro
       }
       visit(opts[Math.floor(random() * opts.length)]);
     }
-  for (const e of edges)
-    if (!e.open && random() < (level < 16 ? 0.19 : level < 110 ? 0.1 : 0.058)) e.open = true;
+  for (const e of edges) if (!e.open && random() < (level < 51 ? 0.045 : 0.024)) e.open = true;
   return ['Backtracking', 'Prim', 'Depth first', 'Growing tree'][method];
 }
 

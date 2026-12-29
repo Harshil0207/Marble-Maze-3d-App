@@ -50,4 +50,4 @@ export const worlds = [
   'Master Labyrinth',
 ];
 export const shapes = ['Circular', 'Multi-ring', 'Square', 'Octagonal', 'Hexagonal', 'Rounded', 'Twin'];
-export const generatorVersion = 1;
+export const generatorVersion = 3;

@@ -17,7 +17,7 @@ public class RulesTests {
        int a=m.walk[j-1],b=m.walk[j];
        Assert.IsTrue(m.edges.Any(e=>e.a==a&&e.b==b||e.a==b&&e.b==a));
        Assert.IsFalse(m.holes.Contains(b));
-       if(b==m.gate)Assert.IsTrue((m.key<0||m.walk.Take(j).Contains(m.key))&&m.switches.All(i=>m.walk.Take(j).Contains(i)));
+       if(b==m.goal)Assert.IsTrue((m.key<0||m.walk.Take(j).Contains(m.key))&&m.switches.All(i=>m.walk.Take(j).Contains(i)));
      }
    }
  }

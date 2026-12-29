@@ -15,7 +15,7 @@ public class Mechanisms {
        art.localPosition=p+offset;art.localRotation=Quaternion.Euler(0,angle,0);
     }
  }
- Motor door,arm,deck,lid;
+ Motor arm,deck,lid;
  float lift,crack;
  public bool Locked=>(l.key>=0&&!run.key)||(l.switches.Length>0&&!run.plate);
  public int Wait=>arm!=null&&arm.art.localPosition.y>0?l.rotor:deck!=null&&crack>.3f?l.bridge:-1;
@@ -34,7 +34,7 @@ public class Mechanisms {
     if(l.switches.Length>0)plate=b.Disc(l.nodes[l.switches[0]],.016f,.003f,c.red);
     if(l.checkpoint>=0)checkpoint=b.Disc(l.nodes[l.checkpoint],.013f,.001f,c.cyan);
     if(l.gate>=0){
-       door=Make(l.gate,new Vector3(.032f,.033f,.032f),c.red,"Seal",.016f);
+       
        lid=Make(l.goal,new Vector3(.036f,.006f,.036f),c.red,"Latch",-.002f);
     }
     if(l.rotor>=0)arm=Make(l.rotor,new Vector3(.036f,.023f,.007f),c.brass,"Spinner",.012f);
@@ -45,14 +45,14 @@ public class Mechanisms {
  public void Reset(){crack=0;deck?.Step(Vector3.zero);}
  public void Tick(float dt){
     float t=run.elapsed;
-    if(door!=null){
+    if(lid!=null){
       float last=lift;
       lift=Mathf.MoveTowards(lift,Locked?0:1,dt*3);
       if(last==0&&lift>0)audio.Cue(4);
-      door.Step(Vector3.down*(lift*.04f));lid.Step(Vector3.down*(lift*.042f));
+      lid.Step(Vector3.down*(lift*.042f));
     }
     // The bar retracts completely for the second half of every cycle.
-    arm?.Step(Vector3.down*(Mathf.SmoothStep(0,.04f,Mathf.Clamp01((t%5.6f-2.3f)*4))*Mathf.Clamp01((5.6f-t%5.6f)*4)),t*80);
+    arm?.Step(Vector3.down*(Mathf.SmoothStep(0,.04f,Mathf.Clamp01((t%4.8f-1.9f)*4))*Mathf.Clamp01((4.8f-t%4.8f)*4)),t*80);
     if(deck!=null){
        Vector3 delta=Vector3.zero;
        if(l.w==6&&crack>0){

@@ -1,7 +1,7 @@
 using System;
 namespace MM {
  public enum Phase {Loading,Ready,Playing,Falling,Respawning,Paused,Completing,Results}
- public enum Mode {Classic,Zen,TimeAttack,Daily,Endless,Local}
+ public enum Mode {Classic,Zen,TimeAttack,Daily,Endless,Local,Expert,Hardcore,Perfect}
  public sealed class RunSession {
    public Phase state=Phase.Loading;
    Phase before;
@@ -17,7 +17,7 @@ namespace MM {
      if(state==Phase.Ready&&input)state=Phase.Playing;
      if(state!=Phase.Playing)return false;
      elapsed+=dt;
-     if(mode==Mode.TimeAttack&&Total>=par){expired=true;state=Phase.Results;return false;}
+     if((mode==Mode.TimeAttack||mode==Mode.Perfect)&&Total>=par){expired=true;state=Phase.Results;return false;}
      return true;
    }
    public bool Finish(){if(state!=Phase.Playing)return false;state=Phase.Completing;return true;}

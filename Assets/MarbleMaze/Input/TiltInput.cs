@@ -27,7 +27,7 @@ public sealed class TiltInput:MonoBehaviour {
     hits.Clear();EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=p},hits);return hits.Count!=0;
  }
  public static Vector2 Radial(Vector2 d){
-    float m=d.magnitude;return m<.03f?Vector2.zero:d.normalized*Mathf.Clamp01((m-.03f)/.97f);
+    float m=d.magnitude;return m<.03f?Vector2.zero:d.normalized*Mathf.Pow(Mathf.Clamp01((m-.03f)/.97f),1.5f);
  }
  public void Read(Profile prefs,InputAction move){
     Vector2 d=move.ReadValue<Vector2>();

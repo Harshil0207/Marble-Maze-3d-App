@@ -1,4 +1,4 @@
 500 unique payloads verified against manifest and CSV. All primary walks visit all three stars and satisfy key and switch order.
 Smallest primary swept wall margin in mm: 2.2603
-Paired boards requiring joint PhysX validation: 6
+Paired boards requiring joint PhysX validation: 10
 7 framing rectangle arithmetic checks passed. No rendering or device simulation performed.

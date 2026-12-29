@@ -1,3 +1,5 @@
+> **Campaign 3 update** See the [current difficulty report](Reports/REPORT.md) for new controls, version 3 layouts, validation and limitations. Earlier campaign descriptions and test counts below are historical.
+
 # Marble Maze 3D
 **Tilt. Navigate. Master the Maze.**
 

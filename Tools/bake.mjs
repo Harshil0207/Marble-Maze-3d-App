@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import {gzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
-import {generate,bore,rejections} from './generate.ts'
+import {generate,bore} from './generate.ts'
 import {floorMesh} from './floor.ts'
 import {clearance,dist,shapes,samples} from './math.ts'
 import assert from 'node:assert/strict'
@@ -16,7 +16,7 @@ for(let level=1;level<=500;level++){
  assert.equal(new Set(stars).size,3)
  const edges=m.graph.links.flat().filter((e,i,a)=>a.indexOf(e)===i).map(({a,b,path})=>({a,b,path}))
  // A constructive walk returns from each side excursion before entering either cup.
- const walk=[start];let closed=lock.length?[gate]:[]
+ const walk=[start];let closed=[]
  for(const i of [...lock,...stars,goal]){
    if(!lock.includes(i))closed=[]
    let path=m.graph.route(walk.at(-1),i,[...holes,...portals,...closed,...(i===goal?[]:[goal])])
@@ -48,8 +48,8 @@ for(let level=1;level<=500;level++){
  length+=dist(a,b);if(c&&Math.abs((a.x-b.x)*(c.z-b.z)-(a.z-b.z)*(c.x-b.x))>.001)turns++
  }
  const upper=w===8&&level%3===0
- const features={upper,ice:w===4,fragile:w===6,sliding:w===5||w===8,rotating:w===9,dropHeight:upper?.084:0,rotorPeriod:rotor<0?0:5.6}
- const metadata={features,id:ids,level,seed,version:2,attempt:m.attempt,world:worlds[w],w,method:m.method,shape:shapes[m.kind],par:m.target+10,length,turns,choices:way.filter(i=>m.graph.neighbors(i).length>2).length,hazard,margin,window:rotor<0?0:2.6,stars,starIds:stars.map((_,i)=>ids+'-'+i),key,gate,switches,checkpoint,extra}
+ const features={upper,ice:w===4,fragile:w===6,sliding:w===5||w===8,rotating:w===9,dropHeight:upper?.084:0,rotorPeriod:rotor<0?0:4.8}
+ const metadata={features,id:ids,level,seed,version:3,attempt:m.attempt,world:worlds[w],w,method:m.method,shape:shapes[m.kind],par:m.target,length,turns,choices:way.filter(i=>m.graph.neighbors(i).length>2).length,hazard,margin,window:rotor<0?0:2.6,stars,starIds:stars.map((_,i)=>ids+'-'+i),key,gate,switches,checkpoint,extra}
  const data=JSON.stringify({...metadata,nodes,walls:walls.map(path=>({path})),outline,edges,start,goal,way,walk,holes,rotor,bridge,magnet,portals,radius,loops,pts,index},(_,v)=>typeof v==='number'?+v.toFixed(8):v)
  const digest=hash(data)
  fs.writeFileSync('Assets/MarbleMaze/Resources/Boards/'+ids+'.bytes',gzipSync(data))
@@ -58,5 +58,5 @@ for(let level=1;level<=500;level++){
 }
 fs.writeFileSync('Assets/MarbleMaze/Data/Campaign.json',JSON.stringify({worlds,levels:manifest},null,2))
 fs.writeFileSync('Reports/validation.csv',csv.join('\n')+'\n')
-fs.writeFileSync('Reports/rejected.csv','level,seed,attempt,reason\n'+rejections.join('\n')+'\n')
+
 console.log(seen.size,'unique layouts, structural routes and surface areas passed')

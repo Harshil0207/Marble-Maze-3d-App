@@ -25,6 +25,7 @@ public sealed class BoardRun:MonoBehaviour {
  public void Init(GameFlow game,int level,bool demo){
     flow=game;c=game.cfg;preview=demo;run=game.run;
     l=Layout.Load(level);
+    if(run.mode==Mode.Expert||run.mode==Mode.Hardcore||run.mode==Mode.Perfect)l.checkpoint=-1;
     radius=l.outline.Max(p=>p.magnitude)+.028f;
     b=gameObject.AddComponent<BoardMeshBuilder>();b.Build(l,c,demo);
     mech=new Mechanisms(b,run,flow.sound,demo);
@@ -53,7 +54,7 @@ public sealed class BoardRun:MonoBehaviour {
     run.state=Phase.Ready;
     message=upper!=null?"Follow blue lights ? Safe drop":level<3?"Drag to tilt":level==3?"Avoid dark holes":l.extra.Length>0?"Silver to brass • Blue to blue":l.w==6?"Cross red bridges quickly":l.key>=0?"Find the gold key":l.switches.Length>0?"Press the red disc":l.w==4?"Ice • Brake early":"Reach the brass cup";
  }
- public void Hint(){until=Time.time+4;refresh=0;}
+ public void Hint(){if(run.mode==Mode.Hardcore)return;until=Time.time+4;refresh=0;}
  void Dots(){
     bool show=until>Time.time;
     if(!show&&until==0)return;
@@ -107,7 +108,7 @@ public sealed class BoardRun:MonoBehaviour {
        if(ball.docked)continue;
        var p=ball.body.position;
        if(p.y<-.055f||p.sqrMagnitude>.28f){
-          run.Fall();flow.sound.Cue(3);delay=0;Profiler.EndSample();return;
+          run.Fall();flow.sound.Cue(3);delay=0;if(run.mode==Mode.Hardcore)flow.Restart();else if(run.mode==Mode.Perfect){run.expired=true;flow.Results();}Profiler.EndSample();return;
        }
        var delta=l.nodes[ball.goal]-p;delta.y=0;
        bool inside=(ball.goal!=l.goal||!mech.Locked)&&p.y<.0005f&&delta.sqrMagnitude<.00014f;
@@ -123,6 +124,7 @@ public sealed class BoardRun:MonoBehaviour {
        ball.Accelerate(tilt,l.w==4&&p.x<0?.018f:c.braking,field);
     }
     Profiler.EndSample();
+    if(remaining==0&&run.Stars<3&&(run.mode==Mode.Expert||run.mode==Mode.Perfect)){run.expired=true;flow.Results();return;}
     if(remaining==0&&run.Finish()){delay=0;flow.Win();}
  }
  Camera view;
