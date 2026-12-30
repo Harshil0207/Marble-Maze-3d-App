@@ -1,0 +1,12 @@
+# ninja log v5
+240	1916	8203160370466938	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	5d21fb29240abba9
+1919	3865	8203160389770219	C:/Projects/MarbleMazeUnity/Library/Bee/Android/Prj/Mono2x/Gradle/unityLibrary/build/intermediates/cxx/Debug/495n1y64/obj/armeabi-v7a/libswappywrapper.so	bdaf56d8775244e
+107	9610	8203160442755001	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	f2553bcebecaece5
+21	9929	8203160446904167	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	9b8af615dcef4cc0
+91	10023	8203160448128764	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	d60eb982787d96de
+180	10595	8203160454249633	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	c653e43c238a2783
+47	10947	8203160461648249	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	1d974fb3e14ae743
+2	12300	8203160474933051	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	42956cc84d55a36c
+199	12308	8203160474671540	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	efe9b39c9a7a3dfd
+68	12386	8203160475806888	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	363a4ba7860819d8
+12386	13175	8203160483852373	C:/Projects/MarbleMazeUnity/Library/Bee/Android/Prj/Mono2x/Gradle/unityLibrary/build/intermediates/cxx/Debug/495n1y64/obj/armeabi-v7a/libgame.so	6b8b5891757933f

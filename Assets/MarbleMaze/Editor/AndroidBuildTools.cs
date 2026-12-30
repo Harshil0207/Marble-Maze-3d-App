@@ -56,7 +56,11 @@ public static class AndroidBuildTools {
     Configure();CampaignWindow.ValidateAll();
     var recipe=AssetDatabase.LoadAssetAtPath<AndroidRecipe>(Setup.Root+"Editor/"+(release?"Release":"Emulator")+".asset");
     if(recipe.bundle!=release)throw new BuildFailedException("Unexpected recipe");
-    if(!release&&recipe.x64)PlayerSettings.Android.targetArchitectures|=AndroidArchitecture.X86_64;
+    bool light=!release&&Env("LIGHT_TEST")=="1";
+    if(light){
+       PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android,ScriptingImplementation.Mono2x);
+       PlayerSettings.Android.targetArchitectures=AndroidArchitecture.ARMv7;
+    }else if(!release&&recipe.x64)PlayerSettings.Android.targetArchitectures|=AndroidArchitecture.X86_64;
     EditorUserBuildSettings.buildAppBundle=release;EditorUserBuildSettings.development=!release;
     EditorUserBuildSettings.allowDebugging=false;EditorUserBuildSettings.connectProfiler=false;
     Directory.CreateDirectory("Builds");
@@ -77,6 +81,7 @@ public static class AndroidBuildTools {
       PlayerSettings.Android.keyaliasPass=PlayerSettings.Android.keystorePass="";
       PlayerSettings.Android.keystoreName=PlayerSettings.Android.keyaliasName="";
       PlayerSettings.Android.useCustomKeystore=false;
+      if(light)PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android,ScriptingImplementation.IL2CPP);
       PlayerSettings.Android.targetArchitectures=AndroidArchitecture.ARM64;
     }
  }
