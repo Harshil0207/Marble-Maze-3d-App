@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/MarbleMaze/Scenes/Bootstrap.unity
+    guid: 4ec672341355e984f93749d4b59b61eb
+  - enabled: 1
+    path: Assets/MarbleMaze/Scenes/Home.unity
+    guid: 7874b16533ec4d045ba88459caf332ca
+  - enabled: 1
+    path: Assets/MarbleMaze/Scenes/Gameplay.unity
+    guid: 48bfe9d92df9599449a7594732fa9e1d
+  m_configObjects: {}
+  m_UseUCBPForAssetBundles: 0

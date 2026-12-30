@@ -39,7 +39,7 @@ public static class Setup {
     foreach(string path in Directory.GetFiles(Root+"Art","*.png")){
        var ti=(TextureImporter)AssetImporter.GetAtPath(path.Replace('\\','/'));
        string key=Path.GetFileNameWithoutExtension(path);
-       if(key=="studio"){ti.textureShape=TextureImporterShape.TextureCube;ti.generateCubemap=TextureImporterGenerateCubemap.AutoCubemap;ti.cubemapConvolution=TextureImporterCubemapConvolution.Specular;}
+       if(key=="studio"){ti.textureShape=TextureImporterShape.TextureCube;ti.generateCubemap=TextureImporterGenerateCubemap.AutoCubemap;var settings=new TextureImporterSettings();ti.ReadTextureSettings(settings);settings.cubemapConvolution=TextureImporterCubemapConvolution.Specular;ti.SetTextureSettings(settings);}
        if(key=="button"){ti.textureType=TextureImporterType.Sprite;ti.spriteImportMode=SpriteImportMode.Single;ti.spriteBorder=Vector4.one*85;}
        if(key=="oak-normal")ti.textureType=TextureImporterType.NormalMap;
        if(key=="smooth"||key=="oak-rough")ti.sRGBTexture=false;

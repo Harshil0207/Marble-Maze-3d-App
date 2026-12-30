@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c19c34490187123c61e91e2e8bee8e11, type: 3}
+  m_Name: Game
+  m_EditorClassIdentifier: MarbleMaze::MM.GameConfig
+  mass: 0.055
+  maxTilt: 14
+  rate: 85
+  braking: 0.125
+  surfaces:
+  - {fileID: 2100000, guid: 2dd595c43b731f440974f5d5a0946aa1, type: 2}
+  - {fileID: 2100000, guid: 920c290432745ed42ac0f0c247a54196, type: 2}
+  - {fileID: 2100000, guid: 5f7b7fc48b237c743bda62c0da53f56a, type: 2}
+  - {fileID: 2100000, guid: 317ce1dd1b0eda241b005dfde726ec1d, type: 2}
+  - {fileID: 2100000, guid: 88ca9cbc9d7ef5e458cba63e0e6d26b2, type: 2}
+  - {fileID: 2100000, guid: bb1cea222a4a20b43936c0761e5a9824, type: 2}
+  - {fileID: 2100000, guid: 021ab52ee433810468fa35b89a81670d, type: 2}
+  - {fileID: 2100000, guid: 8db21b5d8d7661347906c28e949161ae, type: 2}
+  - {fileID: 2100000, guid: 4f5358e07061f4a42ada1af1c096cf52, type: 2}
+  - {fileID: 2100000, guid: 8455e82b69584da4098db683026c37fe, type: 2}
+  skins:
+  - {fileID: 2100000, guid: 41d62fbc7fb02ae46bc98b1aa4d8d193, type: 2}
+  - {fileID: 2100000, guid: 565fec57626a2994c83961bc8c8f4ba3, type: 2}
+  - {fileID: 2100000, guid: 652d1b6eb4bdbc1489dc4afc6e93e7b8, type: 2}
+  - {fileID: 2100000, guid: a9ec207d29d493f44b77c65db549e13d, type: 2}
+  - {fileID: 2100000, guid: 1bc658635d9803449a3aa1b60f305dcb, type: 2}
+  - {fileID: 2100000, guid: 7754f65ea7add234e85fc17c3534d20e, type: 2}
+  - {fileID: 2100000, guid: 145cb313bdefc5d40a7408ac1693beb4, type: 2}
+  - {fileID: 2100000, guid: 7a8528757cfdeb94f925f921de748b66, type: 2}
+  - {fileID: 2100000, guid: 57e8348c3e791db42a71fbca7897d994, type: 2}
+  - {fileID: 2100000, guid: bbdcf2d9e5220e140966ab0738bd1e34, type: 2}
+  names:
+  - Steel
+  - Brass
+  - Copper
+  - Black Chrome
+  - Pearl
+  - Ceramic
+  - Ruby
+  - Emerald
+  - Sapphire
+  - Galaxy
+  worlds:
+  - Oak Workshop
+  - Walnut Library
+  - Bamboo Garden
+  - Marble Palace
+  - Frozen Lake
+  - Clockwork Foundry
+  - Forgotten Temple
+  - Circuit Lab
+  - Orbital Observatory
+  - Master Labyrinth
+  wood: {fileID: 2100000, guid: 0cc8f3ce047f8cc449e50ef24a22b5fc, type: 2}
+  brass: {fileID: 2100000, guid: 565fec57626a2994c83961bc8c8f4ba3, type: 2}
+  dark: {fileID: 2100000, guid: 8a46e47e1288a094ebd315a10226eeea, type: 2}
+  cyan: {fileID: 2100000, guid: 2939c3346ff56794794383329f36ce27, type: 2}
+  red: {fileID: 2100000, guid: e0e80fa7d1254ac48abd4bb29555a873, type: 2}
+  table: {fileID: 2100000, guid: 6cbb349448cbd02499cefcd194a4bfaf, type: 2}
+  shadow: {fileID: 2100000, guid: 9de1b0a755d515d4d83579d346d38437, type: 2}
+  studio: {fileID: 8900000, guid: f429ff2d84d672012c6ed98ceb7a7f44, type: 3}
+  pipelines:
+  - {fileID: 11400000, guid: b3909a564f71daa4fad3a82702790ad9, type: 2}
+  - {fileID: 11400000, guid: 81be1ac42ecd1c746bb2cea79433671e, type: 2}
+  - {fileID: 11400000, guid: cd4dbca6beb4464449eadf09a0883d7b, type: 2}
+  marble: {fileID: 4796672761804264823, guid: 7ae701d16f11a2f4e93d32355fc6c937, type: 3}
+  button: {fileID: 563224024940007716, guid: 03c31c285e7f93a4e839399efcc0349c, type: 3}
+  font: {fileID: 11400000, guid: f4d7da4def41cd3488e1332f966e9bf6, type: 2}
+  bold: {fileID: 11400000, guid: f9a685ada0702dc4095081a1a4b7e572, type: 2}
+  effects: {fileID: 0}
+  ambient: {fileID: 0}
+  input: {fileID: 11400000, guid: 41129ec1d3b354549b4fe79f0df42982, type: 2}
+  panel: {fileID: 0}
