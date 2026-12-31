@@ -1,0 +1,6 @@
+12-30 18:10:16.319  6932  6932 I Maze    : MAZEQA preview webgl2
+12-30 18:10:50.686  6932  6932 I Maze    : MAZEQA SHOT jewel-diamond
+12-30 18:10:54.801  6932  6932 I Maze    : MAZEQA reload
+12-30 18:11:20.887  6932  6932 I Maze    : MAZEQA preview webgl2
+12-30 18:11:38.199  6932  6932 I Maze    : MAZEQA SHOT jewel-play
+12-30 18:11:42.968  6932  6932 I Maze    : MAZEQA PASS jewels

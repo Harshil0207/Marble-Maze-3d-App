@@ -5,6 +5,18 @@
 
 Editable Unity 6 Android project source. This workspace did not have Unity installed. There is no compiled game, signed artifact, imported scene, UPM lockfile or Unity test result in this handoff. The setup command authors Unity objects on the first machine with an activated Editor. See [evidence and milestones](Reports/STATUS.md).
 
+![Marble Maze 3D campaign artwork with a steel ball and a gold labyrinth](Play/feature.png)
+
+## Inside the Unity campaign
+
+These diagrams come from the [baked board files](Assets/MarbleMaze/Resources/Boards). White marks the starting position, turquoise marks the goal, gold marks the stars and dark circles mark holes. The diagrams show the fixed layout only. Moving parts, gates and floor transitions are omitted.
+
+| 001 - Oak Workshop | 250 - Frozen Lake | 500 - Master Labyrinth |
+|:---:|:---:|:---:|
+| [![Concentric oak passages with the start near the outer rim](Docs/boards/001.png)](Docs/boards/001.png) | [![Circular passages with holes around the inner turns](Docs/boards/250.png)](Docs/boards/250.png) | [![Two rectangular mazes connected by a narrow crossing](Docs/boards/500.png)](Docs/boards/500.png) |
+
+The [Android WebView gallery](AndroidWeb/README.md) shows the separate browser-based APK. The Unity images above are artwork and layout diagrams, not device captures.
+
 ## First import
 1. Use Unity Hub to install [6000.3.14f1 LTS](https://unity.com/releases/editor/whats-new/6000.3.14f1) with Android Build Support, Android SDK & NDK Tools and OpenJDK. An owner must handle Unity terms and activation. Use the Hub toolchain in External Tools. Ensure the SDK has platform android-36 and Build Tools 36.0.0. Use JDK 17 for external Android commands. Initial package resolution needs Unity registry access or a populated cache.
 2. Close other instances of this project. From the project root in Windows PowerShell run the following. Specify an alternate editor with `-Editor 'D:\...\Editor\Unity.exe'` if necessary.

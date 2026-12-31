@@ -1,0 +1,14 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marble Maze • Collection</title>
+<style>body{background:radial-gradient(ellipse at top,#59341d,#180e09);color:#fff1cd;font:16px system-ui;text-align:center;margin:0 auto;padding:22px;min-height:100vh}h1{margin:.25em}p{color:#edbf8a}button{font:inherit;border-radius:24px;padding:10px 18px;background:#462819;color:inherit;border:1px solid #d99443;margin:4px}button[aria-pressed=true]{color:#411a04;background:#ffca64}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;max-width:1100px;margin:auto}img{width:100%;border-radius:20px}a{color:#ffcf80}</style>
+<h1>Marble collection</h1><p>Marble Maze 3D &nbsp; / &nbsp; 1.9 &nbsp; / &nbsp; Browser captures</p>
+<nav><button onclick="show(false)">WebGL</button><button onclick="show(true)">Canvas</button></nav><section></section>
+<script>
+function show(fallback){
+ document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(fallback))));
+ document.querySelector('section').innerHTML=['gold','diamond','lava','galaxy','crystal','play'].map((name,i)=>{
+ const src=(fallback?'canvas-':'')+'jewel-'+name+'.png';
+ return '<div><h3>'+['Polished Gold','Diamond','Lava','Galaxy','Crystal','Lava in play'][i]+'</h3><a href="'+src+'"><img alt="'+name+'" src="'+src+'"></a></div>'
+ }).join('')
+}
+show(false)
+</script></html>

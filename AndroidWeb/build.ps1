@@ -6,8 +6,8 @@ $env:Path="$env:JAVA_HOME\bin;$sdk\build-tools\36.0.0;$env:Path"
 $android="$sdk\platforms\android-36\android.jar"
 function Assert-Success {if($LASTEXITCODE){throw "Build step failed ($LASTEXITCODE)"}}
 $root=(Resolve-Path "$PSScriptRoot\..").Path
-$work="$root\Builds\WebBuild"
-$apk="$root\Builds\MarbleMaze-Audit.apk"
+$work="$root\Builds\Performance22\WebBuild"
+$apk="$root\Builds\MarbleMaze-Performance.apk"
 $env:MAZE_ASSETS="$work\assets"
 New-Item -Force -Type Directory "$work\res\drawable-nodpi","$work\classes","$work\dex" | Out-Null
 Push-Location $Source
@@ -22,6 +22,8 @@ try {
  Assert-Success
  aapt2.exe link -o base.apk -I $android --manifest "$PSScriptRoot\AndroidManifest.xml" res.zip
  Assert-Success
+ Copy-Item -LiteralPath $android -Destination "$work/android.jar" -Force
+ $android="$work/android.jar"
  javac.exe -encoding UTF-8 -source 8 -target 8 -classpath $android -d classes "$PSScriptRoot\Main.java"
  Assert-Success
  $classes=(Get-ChildItem classes -Recurse -Filter '*.class').FullName
@@ -44,3 +46,5 @@ try {
    Assert-Success
  }
 } finally {Pop-Location}
+
+

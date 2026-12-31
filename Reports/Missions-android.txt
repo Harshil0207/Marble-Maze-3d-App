@@ -1,0 +1,5 @@
+12-30 18:20:02.000 13535 13535 I Maze    : MAZEQA renderer webgl2
+12-30 18:20:31.903 13535 13535 I Maze    : MAZEQA reload partial
+12-30 18:22:00.326 13535 13535 I Maze    : MAZEQA SHOT missions-treasure
+12-30 18:22:06.409 13535 13535 I Maze    : MAZEQA PASS rewards 395
+12-30 18:22:27.165 13535 13535 I Maze    : MAZEQA PASS missions
